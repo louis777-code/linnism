@@ -236,10 +236,12 @@ void _showEventDetails(BuildContext context, LinnCalendarEvent event) {
             ],
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
+              decoration: ShapeDecoration(
                 color: scheme.surfaceContainerLow,
-                borderRadius: LinnStyle.radius(context),
-                border: Border.all(color: scheme.outlineVariant),
+                shape: LinnStyle.shape(
+                  context,
+                  side: BorderSide(color: scheme.outlineVariant),
+                ),
               ),
               child: Row(
                 children: [
@@ -300,7 +302,7 @@ Future<void> _showDayEvents(
           for (final event in day.events)
             Material(
               color: Theme.of(context).colorScheme.surfaceContainerLow,
-              borderRadius: LinnStyle.radius(context),
+              shape: LinnStyle.shape(context),
               clipBehavior: Clip.antiAlias,
               child: ListTile(
                 title: Text(event.event.title),

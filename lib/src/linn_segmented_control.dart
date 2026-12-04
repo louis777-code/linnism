@@ -74,9 +74,7 @@ class LinnSegmentedControl<T extends Object> extends StatelessWidget {
                   }
                 : null,
             style: ButtonStyle(
-              shape: WidgetStatePropertyAll(
-                RoundedRectangleBorder(borderRadius: LinnStyle.radius(context)),
-              ),
+              shape: WidgetStatePropertyAll(LinnStyle.shape(context)),
               side: WidgetStatePropertyAll(
                 BorderSide(
                   color: state == LinnState.idle ? scheme.outline : accent,

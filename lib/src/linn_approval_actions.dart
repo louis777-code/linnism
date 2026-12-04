@@ -50,9 +50,7 @@ class LinnApprovalActions extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: LinnStyle.accent(context, LinnState.error),
                 minimumSize: const Size(48, 48),
-                shape: RoundedRectangleBorder(
-                  borderRadius: LinnStyle.radius(context),
-                ),
+                shape: LinnStyle.shape(context),
               ),
               onPressed: state.isInteractive ? onReject : null,
               child: Text(rejectLabel),

@@ -27,7 +27,12 @@ class LinnSnackbar extends StatelessWidget {
   final VoidCallback? onAction;
   final LinnThemeData? style;
 
-  ({Color background, Color foreground, RoundedRectangleBorder shape})
+  ({
+    Color background,
+    Color foreground,
+    OutlinedBorder shape,
+    BorderRadius borderRadius,
+  })
   _appearance(BuildContext context) {
     final settings = LinnThemeData.of(context).merge(style);
     final background = switch (state) {
@@ -35,16 +40,16 @@ class LinnSnackbar extends StatelessWidget {
       LinnState.disabled => settings.disabled ?? const Color(0xFF505866),
       _ => settings.primary ?? const Color(0xFF273650),
     };
+    final radius = settings.borderRadius ?? LinnStyle.defaultRadius;
     return (
+      borderRadius: radius,
       background: background,
       foreground: state == LinnState.disabled
           ? ThemeData.estimateBrightnessForColor(background) == Brightness.light
                 ? Colors.black
                 : Colors.white
           : LinnStyle.onFill(settings, state),
-      shape: RoundedRectangleBorder(
-        borderRadius: settings.borderRadius ?? LinnStyle.defaultRadius,
-      ),
+      shape: LinnStyle.shape(context, borderRadius: radius),
     );
   }
 
@@ -61,7 +66,7 @@ class LinnSnackbar extends StatelessWidget {
         content: _content(
           context,
           appearance.foreground,
-          appearance.shape.borderRadius,
+          appearance.borderRadius,
         ),
         duration: duration,
         behavior: SnackBarBehavior.floating,
@@ -124,11 +129,7 @@ class LinnSnackbar extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            _content(
-              context,
-              appearance.foreground,
-              appearance.shape.borderRadius,
-            ),
+            _content(context, appearance.foreground, appearance.borderRadius),
             if (_hasAction)
               TextButton(
                 style: TextButton.styleFrom(

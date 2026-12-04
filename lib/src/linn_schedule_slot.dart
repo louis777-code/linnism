@@ -43,9 +43,7 @@ class LinnScheduleSlot extends StatelessWidget {
           minimumSize: const Size(48, 48),
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           side: BorderSide(color: accent.withValues(alpha: 0.6)),
-          shape: RoundedRectangleBorder(
-            borderRadius: LinnStyle.radius(context),
-          ),
+          shape: LinnStyle.shape(context),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

@@ -35,12 +35,14 @@ class LinnCalendarHeader extends StatelessWidget {
     final accent = LinnStyle.accent(context, state);
     return Container(
       padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: scheme.surface,
-        border: Border.all(
-          color: state == LinnState.error ? accent : scheme.outlineVariant,
+        shape: LinnStyle.shape(
+          context,
+          side: BorderSide(
+            color: state == LinnState.error ? accent : scheme.outlineVariant,
+          ),
         ),
-        borderRadius: LinnStyle.radius(context),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,

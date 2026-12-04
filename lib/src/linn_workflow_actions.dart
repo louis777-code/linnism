@@ -33,7 +33,7 @@ class LinnWorkflowActions extends StatelessWidget {
     final secondary = TextButton.styleFrom(
       foregroundColor: LinnStyle.accent(context, LinnState.idle),
       minimumSize: const Size(48, 48),
-      shape: RoundedRectangleBorder(borderRadius: LinnStyle.radius(context)),
+      shape: LinnStyle.shape(context),
     );
     return Wrap(
       spacing: 8,

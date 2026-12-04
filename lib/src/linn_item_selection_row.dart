@@ -14,6 +14,12 @@ class LinnItemSelectionRow extends StatelessWidget {
     required this.onSelected,
     this.description,
     this.icon,
+    this.selectionIndicator,
+    this.minimumHeight,
+    this.contentPadding,
+    this.titleStyle,
+    this.descriptionStyle,
+    this.selectedFillColor,
     this.state = LinnState.idle,
     this.style,
     super.key,
@@ -24,6 +30,14 @@ class LinnItemSelectionRow extends StatelessWidget {
   final ValueChanged<bool>? onSelected;
   final String? description;
   final IconData? icon;
+
+  /// Replaces the default selection mark. State feedback remains visible.
+  final Widget? selectionIndicator;
+  final double? minimumHeight;
+  final EdgeInsetsGeometry? contentPadding;
+  final TextStyle? titleStyle;
+  final TextStyle? descriptionStyle;
+  final Color? selectedFillColor;
   final LinnState state;
   final LinnThemeData? style;
 
@@ -46,10 +60,14 @@ class LinnItemSelectionRow extends StatelessWidget {
       value: displayState == LinnState.idle ? null : displayState.label,
       child: Material(
         color: selected
-            ? Color.alphaBlend(accent.withValues(alpha: 0.10), scheme.surface)
+            ? selectedFillColor ??
+                  Color.alphaBlend(
+                    accent.withValues(alpha: 0.10),
+                    scheme.surface,
+                  )
             : scheme.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: LinnStyle.radius(context),
+        shape: LinnStyle.shape(
+          context,
           side: BorderSide(
             color: selected || feedback ? accent : scheme.outlineVariant,
           ),
@@ -60,12 +78,16 @@ class LinnItemSelectionRow extends StatelessWidget {
           selected: selected,
           selectedColor: accent,
           onTap: enabled ? () => onSelected!(!selected) : null,
-          contentPadding: const EdgeInsets.symmetric(horizontal: 12),
+          minTileHeight: minimumHeight,
+          contentPadding:
+              contentPadding ?? const EdgeInsets.symmetric(horizontal: 12),
           minLeadingWidth: 20,
           horizontalTitleGap: 10,
           leading: icon == null ? null : Icon(icon, size: 20),
-          title: Text(label),
-          subtitle: description == null ? null : Text(description!),
+          title: Text(label, style: titleStyle),
+          subtitle: description == null
+              ? null
+              : Text(description!, style: descriptionStyle),
           trailing: ExcludeSemantics(
             child: Row(
               mainAxisSize: MainAxisSize.min,
@@ -74,11 +96,14 @@ class LinnItemSelectionRow extends StatelessWidget {
                   LinnStateIndicator(state: displayState, color: accent),
                   const SizedBox(width: 6),
                 ],
-                Icon(
-                  selected ? Icons.check_circle_rounded : Icons.circle_outlined,
-                  size: 20,
-                  color: selected ? accent : scheme.onSurfaceVariant,
-                ),
+                selectionIndicator ??
+                    Icon(
+                      selected
+                          ? Icons.check_circle_rounded
+                          : Icons.circle_outlined,
+                      size: 20,
+                      color: selected ? accent : scheme.onSurfaceVariant,
+                    ),
               ],
             ),
           ),

@@ -49,8 +49,8 @@ class LinnNavItem extends StatelessWidget {
         color: selected
             ? Color.alphaBlend(accent.withValues(alpha: 0.12), scheme.surface)
             : scheme.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: LinnStyle.radius(context),
+        shape: LinnStyle.shape(
+          context,
           side: selected ? BorderSide(color: accent) : BorderSide.none,
         ),
         clipBehavior: Clip.antiAlias,

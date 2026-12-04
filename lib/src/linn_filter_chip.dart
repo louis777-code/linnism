@@ -63,7 +63,7 @@ class LinnFilterChip extends StatelessWidget {
         side: BorderSide(
           color: selected || hasIndicator ? accent : scheme.outline,
         ),
-        shape: RoundedRectangleBorder(borderRadius: LinnStyle.radius(context)),
+        shape: LinnStyle.shape(context),
       ),
     );
   }

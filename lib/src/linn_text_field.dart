@@ -29,6 +29,7 @@ class LinnTextField extends StatelessWidget {
     this.style,
     this.contentPadding,
     this.textStyle,
+    this.labelPadding = const EdgeInsets.only(bottom: 8),
     super.key,
   }) : assert(
          controller == null || initialValue == null,
@@ -55,6 +56,9 @@ class LinnTextField extends StatelessWidget {
   final EdgeInsetsGeometry? contentPadding;
   final TextStyle? textStyle;
 
+  /// Insets around the label above the input.
+  final EdgeInsetsGeometry labelPadding;
+
   @override
   Widget build(BuildContext context) => LinnStyle.scope(context, style, _build);
 
@@ -76,26 +80,25 @@ class LinnTextField extends StatelessWidget {
         : null;
     final trailingIcon = state.isInteractive ? suffixIcon : null;
     final borderColor = hasFeedback ? accent : scheme.outline;
-    OutlineInputBorder border(Color color, [double width = 1]) =>
-        OutlineInputBorder(
-          borderRadius: LinnStyle.radius(context),
-          borderSide: BorderSide(color: color, width: width),
-        );
+    InputBorder border(Color color, [double width = 1]) =>
+        LinnStyle.inputBorder(context, BorderSide(color: color, width: width));
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ExcludeSemantics(
-          child: Text(
-            label,
-            style: theme.textTheme.labelLarge?.copyWith(
-              color: scheme.onSurface,
-              fontWeight: FontWeight.w500,
+          child: Padding(
+            padding: labelPadding,
+            child: Text(
+              label,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: scheme.onSurface,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
         ),
-        const SizedBox(height: 8),
         Semantics(
           label: label,
           value: state == LinnState.idle ? null : state.label,

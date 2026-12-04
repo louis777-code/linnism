@@ -61,8 +61,8 @@ class LinnDataTable extends StatelessWidget {
 
     return Material(
       color: scheme.surface,
-      shape: RoundedRectangleBorder(
-        borderRadius: LinnStyle.radius(context),
+      shape: LinnStyle.shape(
+        context,
         side: BorderSide(color: scheme.outlineVariant),
       ),
       clipBehavior: Clip.antiAlias,
@@ -120,9 +120,9 @@ class _TableScrollState extends State<_TableScroll> {
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) => Scrollbar(
+    builder: (context, constraints) => LinnStyle.scrollbar(
+      context,
       controller: _controller,
-      thumbVisibility: true,
       child: SingleChildScrollView(
         controller: _controller,
         scrollDirection: Axis.horizontal,

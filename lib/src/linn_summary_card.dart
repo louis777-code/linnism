@@ -45,8 +45,8 @@ class LinnSummaryCard extends StatelessWidget {
       container: true,
       child: Material(
         color: scheme.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: LinnStyle.radius(context),
+        shape: LinnStyle.shape(
+          context,
           side: BorderSide(
             color: state == LinnState.error ? accent : scheme.outlineVariant,
           ),

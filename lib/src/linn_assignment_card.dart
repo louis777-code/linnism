@@ -53,8 +53,8 @@ class LinnAssignmentCard extends StatelessWidget {
         color: showAccent
             ? Color.alphaBlend(accent.withValues(alpha: 0.06), scheme.surface)
             : scheme.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: LinnStyle.radius(context),
+        shape: LinnStyle.shape(
+          context,
           side: BorderSide(
             color: showAccent
                 ? accent.withValues(alpha: 0.65)

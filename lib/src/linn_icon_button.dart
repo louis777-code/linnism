@@ -54,9 +54,7 @@ class LinnIconButton extends StatelessWidget {
           backgroundColor: background,
           disabledBackgroundColor: background,
           minimumSize: const Size.square(48),
-          shape: RoundedRectangleBorder(
-            borderRadius: LinnStyle.radius(context),
-          ),
+          shape: LinnStyle.shape(context),
         ),
       ),
     );

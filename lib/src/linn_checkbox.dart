@@ -17,6 +17,7 @@ class LinnCheckbox extends StatelessWidget {
     this.message,
     this.focusNode,
     this.style,
+    this.outlined = true,
     super.key,
   });
 
@@ -27,6 +28,9 @@ class LinnCheckbox extends StatelessWidget {
   final LinnThemeData? style;
   final String? message;
   final FocusNode? focusNode;
+
+  /// Whether to draw the surrounding panel.
+  final bool outlined;
 
   @override
   Widget build(BuildContext context) => LinnStyle.scope(context, style, _build);
@@ -56,17 +60,18 @@ class LinnCheckbox extends StatelessWidget {
           : state.label,
       liveRegion: hasFeedback,
       child: Material(
-        color: Color.alphaBlend(
-          accent.withValues(alpha: 0.035),
-          scheme.surface,
-        ),
-        shape: RoundedRectangleBorder(
-          borderRadius: LinnStyle.radius(context),
-          side: BorderSide(
-            color: hasFeedback
-                ? accent.withValues(alpha: 0.6)
-                : scheme.outlineVariant,
-          ),
+        color: outlined
+            ? Color.alphaBlend(accent.withValues(alpha: 0.035), scheme.surface)
+            : Colors.transparent,
+        shape: LinnStyle.shape(
+          context,
+          side: outlined
+              ? BorderSide(
+                  color: hasFeedback
+                      ? accent.withValues(alpha: 0.6)
+                      : scheme.outlineVariant,
+                )
+              : BorderSide.none,
         ),
         clipBehavior: Clip.antiAlias,
         child: CheckboxListTile(
@@ -74,10 +79,9 @@ class LinnCheckbox extends StatelessWidget {
           onChanged: enabled ? (checked) => onChanged!(checked!) : null,
           focusNode: focusNode,
           controlAffinity: ListTileControlAffinity.leading,
-          contentPadding: const EdgeInsets.symmetric(
-            horizontal: 12,
-            vertical: 6,
-          ),
+          contentPadding: outlined
+              ? const EdgeInsets.symmetric(horizontal: 12, vertical: 6)
+              : EdgeInsets.zero,
           activeColor: accent,
           fillColor: customError
               ? WidgetStateProperty.resolveWith(
@@ -92,9 +96,9 @@ class LinnCheckbox extends StatelessWidget {
               ? scheme.surface
               : Colors.white,
           isError: state == LinnState.error,
-          checkboxShape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(4),
-          ),
+          checkboxShape: outlined
+              ? LinnStyle.shape(context, borderRadius: BorderRadius.circular(4))
+              : theme.checkboxTheme.shape,
           title: Text(
             label,
             style: theme.textTheme.bodyMedium?.copyWith(

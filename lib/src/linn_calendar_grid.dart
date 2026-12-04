@@ -122,9 +122,9 @@ class _TimeGridState extends State<_TimeGrid> {
       child: LayoutBuilder(
         builder: (context, constraints) {
           if (constraints.maxWidth >= minimumWidth) return table;
-          return Scrollbar(
+          return LinnStyle.scrollbar(
+            context,
             controller: _horizontalScroll,
-            thumbVisibility: true,
             child: SingleChildScrollView(
               controller: _horizontalScroll,
               scrollDirection: Axis.horizontal,
@@ -388,8 +388,8 @@ class _CalendarEventTile extends StatelessWidget {
             accent.withValues(alpha: continuing ? 0.06 : 0.12),
             theme.colorScheme.surface,
           ),
-          shape: RoundedRectangleBorder(
-            borderRadius: LinnStyle.radius(context),
+          shape: LinnStyle.shape(
+            context,
             side: BorderSide(color: accent.withValues(alpha: 0.30)),
           ),
           clipBehavior: Clip.antiAlias,
@@ -453,10 +453,12 @@ class _GridFrame extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: scheme.surface,
-        border: Border.all(color: scheme.outlineVariant),
-        borderRadius: LinnStyle.radius(context),
+        shape: LinnStyle.shape(
+          context,
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
       ),
       child: child,
     );

@@ -28,11 +28,48 @@ abstract final class LinnStyle {
       LinnThemeData.of(context).borderRadius ??
       const BorderRadius.all(Radius.circular(16));
 
-  static RoundedRectangleBorder popupShape(BuildContext context) =>
-      RoundedRectangleBorder(
-        borderRadius: popupRadius(context),
-        side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
-      );
+  /// Match the shape family the app uses for its Material cards.
+  static bool usesContinuousCorners(BuildContext context) =>
+      Theme.of(context).cardTheme.shape is RoundedSuperellipseBorder;
+
+  static OutlinedBorder shape(
+    BuildContext context, {
+    BorderRadiusGeometry? borderRadius,
+    BorderSide side = BorderSide.none,
+  }) {
+    final corners = borderRadius ?? radius(context);
+    return usesContinuousCorners(context)
+        ? RoundedSuperellipseBorder(borderRadius: corners, side: side)
+        : RoundedRectangleBorder(borderRadius: corners, side: side);
+  }
+
+  static OutlinedBorder popupShape(BuildContext context) => shape(
+    context,
+    borderRadius: popupRadius(context),
+    side: BorderSide(color: Theme.of(context).colorScheme.outlineVariant),
+  );
+
+  static InputBorder inputBorder(BuildContext context, BorderSide side) =>
+      usesContinuousCorners(context)
+      ? ShapedInputBorder(shape: shape(context), borderSide: side)
+      : OutlineInputBorder(borderRadius: radius(context), borderSide: side);
+
+  static Widget scrollbar(
+    BuildContext context, {
+    required ScrollController controller,
+    required Widget child,
+  }) => usesContinuousCorners(context)
+      ? RawScrollbar(
+          controller: controller,
+          thumbVisibility: true,
+          shape: shape(context, borderRadius: BorderRadius.circular(32)),
+          thickness: 8,
+          thumbColor: Theme.of(
+            context,
+          ).colorScheme.onSurface.withValues(alpha: 0.28),
+          child: child,
+        )
+      : Scrollbar(controller: controller, thumbVisibility: true, child: child);
 
   static Color popupBarrier(BuildContext context) {
     final theme = Theme.of(context);
@@ -117,9 +154,9 @@ class LinnFeedbackIcon extends StatelessWidget {
       width: size,
       height: size,
       alignment: Alignment.center,
-      decoration: BoxDecoration(
+      decoration: ShapeDecoration(
         color: color.withValues(alpha: 0.13),
-        borderRadius: borderRadius ?? LinnStyle.radius(context),
+        shape: LinnStyle.shape(context, borderRadius: borderRadius),
       ),
       child: icon != null && state == LinnState.idle
           ? Icon(icon, size: 20, color: color)

@@ -14,6 +14,9 @@ class LinnButton extends StatelessWidget {
     required this.onPressed,
     this.state = LinnState.idle,
     this.icon,
+    this.iconAlignment = IconAlignment.start,
+    this.disabledBackgroundColor,
+    this.disabledForegroundColor,
     this.message,
     this.style,
     this.padding,
@@ -30,6 +33,9 @@ class LinnButton extends StatelessWidget {
   final Size? minimumSize;
   final TextStyle? textStyle;
   final Widget? icon;
+  final IconAlignment iconAlignment;
+  final Color? disabledBackgroundColor;
+  final Color? disabledForegroundColor;
 
   /// Optional feedback displayed below the button, including error details.
   final String? message;
@@ -46,10 +52,10 @@ class LinnButton extends StatelessWidget {
         (onPressed == null && state != LinnState.loading);
     final muted = settings.disabled ?? scheme.onSurface;
     final background = disabled
-        ? muted.withValues(alpha: 0.10)
+        ? disabledBackgroundColor ?? muted.withValues(alpha: 0.10)
         : LinnStyle.fill(settings, state);
     final foreground = disabled
-        ? muted.withValues(alpha: 0.45)
+        ? disabledForegroundColor ?? muted.withValues(alpha: 0.45)
         : LinnStyle.onFill(settings, state);
     final indicator = switch (state) {
       LinnState.loading ||
@@ -70,9 +76,7 @@ class LinnButton extends StatelessWidget {
           padding: WidgetStatePropertyAll(
             padding ?? const EdgeInsets.symmetric(horizontal: 22, vertical: 13),
           ),
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(borderRadius: LinnStyle.radius(context)),
-          ),
+          shape: WidgetStatePropertyAll(LinnStyle.shape(context)),
           textStyle: WidgetStatePropertyAll(
             theme.textTheme.labelLarge
                     ?.copyWith(
@@ -105,8 +109,15 @@ class LinnButton extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (indicator != null) ...[indicator, const SizedBox(width: 8)],
+            if (indicator != null && iconAlignment == IconAlignment.start) ...[
+              indicator,
+              const SizedBox(width: 8),
+            ],
             Flexible(child: Text(label, textAlign: TextAlign.center)),
+            if (indicator != null && iconAlignment == IconAlignment.end) ...[
+              const SizedBox(width: 8),
+              indicator,
+            ],
           ],
         ),
       ),

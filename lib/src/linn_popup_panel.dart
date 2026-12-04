@@ -27,7 +27,7 @@ class LinnPopupPanel extends StatelessWidget {
       minimumSize: const Size(72, 44),
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       side: BorderSide(color: scheme.outlineVariant),
-      shape: RoundedRectangleBorder(borderRadius: LinnStyle.radius(context)),
+      shape: LinnStyle.shape(context),
     );
   }
 

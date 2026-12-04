@@ -82,9 +82,7 @@ class _LinnDatePickerState extends State<LinnDatePicker> {
                 ? null
                 : LinnStyle.onFill(settings, LinnState.error),
           );
-          final controlShape = RoundedRectangleBorder(
-            borderRadius: LinnStyle.radius(context),
-          );
+          final controlShape = LinnStyle.shape(context);
           return Theme(
             data: theme.copyWith(colorScheme: scheme),
             child: DatePickerTheme(
@@ -168,9 +166,9 @@ class _LinnDatePickerState extends State<LinnDatePicker> {
       LinnState.disabled => scheme.outline.withValues(alpha: 0.45),
       _ => accent,
     };
-    final border = OutlineInputBorder(
-      borderRadius: LinnStyle.radius(context),
-      borderSide: BorderSide(
+    final border = LinnStyle.inputBorder(
+      context,
+      BorderSide(
         color: _focused && _enabled ? accent : borderColor,
         width: _focused && _enabled ? 2 : 1,
       ),
@@ -195,7 +193,7 @@ class _LinnDatePickerState extends State<LinnDatePicker> {
             type: MaterialType.transparency,
             child: InkWell(
               onTap: _enabled ? () => _pick(context) : null,
-              borderRadius: LinnStyle.radius(context),
+              customBorder: LinnStyle.shape(context),
               onFocusChange: (focused) => setState(() => _focused = focused),
               child: ExcludeSemantics(
                 child: InputDecorator(

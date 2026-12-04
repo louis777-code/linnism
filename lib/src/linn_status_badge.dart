@@ -37,10 +37,12 @@ class LinnStatusBadge extends StatelessWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 34),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-          decoration: BoxDecoration(
+          decoration: ShapeDecoration(
             color: accent.withValues(alpha: 0.09),
-            border: Border.all(color: accent.withValues(alpha: 0.25)),
-            borderRadius: LinnStyle.radius(context),
+            shape: LinnStyle.shape(
+              context,
+              side: BorderSide(color: accent.withValues(alpha: 0.25)),
+            ),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,

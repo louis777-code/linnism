@@ -348,9 +348,7 @@ class _OperationalTableState<T> extends State<_OperationalTable<T>> {
                                   ? LinnState.error
                                   : LinnState.idle,
                             ),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: LinnStyle.radius(context),
-                            ),
+                            shape: LinnStyle.shape(context),
                           ),
                           onPressed: () => action(row),
                           child: Text(label),

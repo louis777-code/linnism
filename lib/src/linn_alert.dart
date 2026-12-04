@@ -76,7 +76,7 @@ class LinnAlert extends StatelessWidget {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
     final accent = LinnStyle.accent(context, state);
-    final radius = LinnStyle.radius(context);
+    final shape = LinnStyle.shape(context);
 
     return Semantics(
       container: true,
@@ -87,8 +87,7 @@ class LinnAlert extends StatelessWidget {
           accent.withValues(alpha: 0.045),
           scheme.surface,
         ),
-        shape: RoundedRectangleBorder(
-          borderRadius: radius,
+        shape: shape.copyWith(
           side: BorderSide(
             color: Color.alphaBlend(
               accent.withValues(alpha: 0.22),
@@ -127,11 +126,7 @@ class LinnAlert extends StatelessWidget {
                                 : onDismiss,
                             icon: const Icon(Icons.close_rounded, size: 18),
                             color: scheme.onSurfaceVariant,
-                            style: IconButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                borderRadius: radius,
-                              ),
-                            ),
+                            style: IconButton.styleFrom(shape: shape),
                           ),
                       ],
                     ),
@@ -156,7 +151,7 @@ class LinnAlert extends StatelessWidget {
                             horizontal: 12,
                             vertical: 8,
                           ),
-                          shape: RoundedRectangleBorder(borderRadius: radius),
+                          shape: shape,
                         ),
                         child: Text(actionLabel!),
                       ),
